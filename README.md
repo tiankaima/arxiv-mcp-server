@@ -62,6 +62,8 @@ uv pip install -e ".[test]"
 
 ### 🔌 MCP Integration
 
+#### Using stdio transport (default)
+
 Add this configuration to your MCP client config file:
 
 ```json
@@ -97,6 +99,50 @@ For Development:
         }
     }
 }
+```
+
+#### Using HTTP/SSE transport
+
+Run the server in HTTP/SSE mode:
+
+```bash
+# Using uv tool
+uv tool run arxiv-mcp-server --transport sse
+
+# Or in development
+uv run arxiv-mcp-server --transport sse
+```
+
+The server will start on `http://0.0.0.0:8000` by default. You can configure the host and port using environment variables:
+
+```bash
+export HOST=127.0.0.1
+export PORT=8080
+uv tool run arxiv-mcp-server --transport sse
+```
+
+To connect an MCP client to the HTTP/SSE server, use the SSE endpoint at `http://localhost:8000/sse`.
+
+### 🐳 Using Docker
+
+Build and run the server using Docker:
+
+```bash
+# Build the image
+docker build -t arxiv-mcp-server .
+
+# Run in HTTP/SSE mode (default)
+docker run -p 8000:8000 arxiv-mcp-server
+
+# Run in stdio mode
+docker run arxiv-mcp-server --transport stdio
+
+# With custom storage path and environment variables
+docker run -p 8000:8000 \
+  -e HOST=0.0.0.0 \
+  -e PORT=8000 \
+  -v /path/to/papers:/papers \
+  arxiv-mcp-server --transport sse --storage-path /papers
 ```
 
 ## 💡 Available Tools
@@ -172,6 +218,8 @@ Configure through environment variables:
 | Variable | Purpose | Default |
 |----------|---------|---------|
 | `ARXIV_STORAGE_PATH` | Paper storage location | ~/.arxiv-mcp-server/papers |
+| `HOST` | HTTP server host (SSE mode only) | 0.0.0.0 |
+| `PORT` | HTTP server port (SSE mode only) | 8000 |
 
 ## 🧪 Testing
 

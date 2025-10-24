@@ -33,5 +33,10 @@ COPY --from=uv --chown=app:app /app/.venv /app/.venv
 # Set the PATH to include the virtual environment
 ENV PATH="/app/.venv/bin:$PATH"
 
+# Expose the default HTTP/SSE port
+EXPOSE 8000
+
 # Set the default entrypoint
+# Use --transport sse for HTTP/SSE mode, or stdio for standard mode
 ENTRYPOINT ["python", "-m", "arxiv_mcp_server"]
+CMD ["--transport", "sse"]

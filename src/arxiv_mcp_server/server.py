@@ -64,8 +64,8 @@ async def call_tool(name: str, arguments: Dict[str, Any]) -> List[types.TextCont
         return [types.TextContent(type="text", text=f"Error: {str(e)}")]
 
 
-async def main():
-    """Run the server async context."""
+async def run_stdio():
+    """Run the server using stdio transport."""
     async with stdio_server() as streams:
         await server.run(
             streams[0],
@@ -79,3 +79,8 @@ async def main():
                 ),
             ),
         )
+
+
+async def main():
+    """Run the server - defaults to stdio for backward compatibility."""
+    await run_stdio()
