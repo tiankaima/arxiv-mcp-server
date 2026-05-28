@@ -27,7 +27,7 @@ dependencies = [
     "sse-starlette>=1.8.2",
     "starlette>=0.37.0",
     "anyio>=4.2.0",
-    "black>=25.1.0",
+    "black>=23.3.0",
 ]
 
 [project.optional-dependencies]
